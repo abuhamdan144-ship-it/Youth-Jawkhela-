@@ -153,7 +153,7 @@ export function MembershipCard({
       <div className="w-full h-[60px] bg-emerald-900 flex items-center justify-center gap-4 border-b-[4px] border-amber-400 relative">
         <img src="/zj-seal-logo.png" alt="Zwanan Jawkhela logo" className="absolute left-5 w-[46px] h-[46px] object-cover rounded-full ring-2 ring-amber-400" crossOrigin="anonymous" />
         <h2 className="text-[18px] font-black text-white uppercase drop-shadow-md" style={{ letterSpacing: '4px' }}>Member Benefits</h2>
-        <img src="/zj-logo-emerald.png" alt="" aria-hidden="true" className="absolute right-5 w-[46px] h-[46px] object-cover rounded-full ring-2 ring-amber-400" crossOrigin="anonymous" />
+        <img src="/zj-seal-logo.png" alt="" aria-hidden="true" className="absolute right-5 w-[46px] h-[46px] object-cover rounded-full ring-2 ring-amber-400" crossOrigin="anonymous" />
       </div>
 
       {/* Body Content */}

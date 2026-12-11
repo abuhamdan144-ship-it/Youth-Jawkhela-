@@ -216,7 +216,7 @@ export function MembershipPage() {
               <div className="reference-card__approval"><strong>{cardMember.status === 'Approved' ? 'APPROVED MEMBER' : 'MEMBERSHIP APPLICANT'}</strong><span>COMMUNITY SERVICE MEMBER</span></div>
             </div>
             <div id="membership-card-preview-back" className={`membership-card-reference membership-card-reference--back ${cardSide === 'front' ? 'membership-card-side-hidden' : ''}`}>
-              <div className="reference-back__top"><img crossOrigin="anonymous" src="/zj-seal-logo.png" alt="Zwanan Jawkhela logo" /><span>◆ &nbsp; STRONGER TOGETHER, BETTER TOMORROW &nbsp; ◆</span><img crossOrigin="anonymous" src="/zj-logo-emerald.png" alt="" aria-hidden="true" /></div>
+              <div className="reference-back__top"><img crossOrigin="anonymous" src="/zj-seal-logo.png" alt="Zwanan Jawkhela logo" /><span>◆ &nbsp; STRONGER TOGETHER, BETTER TOMORROW &nbsp; ◆</span><img crossOrigin="anonymous" src="/zj-seal-logo.png" alt="" aria-hidden="true" /></div>
               <h3>— MEMBER BENEFITS —</h3>
               <div className="reference-back__benefits"><span>🤝<b>COMMUNITY<br/>NETWORKING</b></span><span>♥<b>SOCIAL<br/>SUPPORT</b></span><span>◆<b>EDUCATIONAL<br/>RESOURCES</b></span><span>◇<b>ADVOCACY &<br/>WELFARE</b></span></div>
               <div className="reference-back__contact"><div>🌐 jawkhela-youth.vercel.app<br/>✉ Zwanan Jawkhela Community<br/>📍 Jawkhela, Pakistan</div><div><b>Helpline Numbers:</b><br/>+92 300 123 4567<br/>+92 301 123 4567</div><div className="reference-back__qr">SCAN TO VERIFY</div></div>
