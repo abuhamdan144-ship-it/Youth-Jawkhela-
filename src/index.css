@@ -243,3 +243,6 @@ body{background:var(--cyber-bg);color:var(--cyber-text)}.site-shell{background:r
 @keyframes ts-wall-slide{0%{transform:perspective(900px) translateX(-2.2%) rotateY(7deg)}50%{transform:perspective(900px) translateX(0) rotateY(0deg)}100%{transform:perspective(900px) translateX(2.2%) rotateY(-7deg)}}
 .ts-building .ads-image-frame{animation:ts-wall-slide 9s ease-in-out infinite alternate;transform-origin:center}
 .ts-building .ads-image-frame:hover{animation-play-state:paused}
+/* Ad fills whole curved screen, no empty band */
+.ts-building .ads-img-main{object-fit:cover}
+.ts-building .ads-img-bg{display:none}
