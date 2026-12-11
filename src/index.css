@@ -207,3 +207,5 @@ body{background:var(--cyber-bg);color:var(--cyber-text)}.site-shell{background:r
 .bottom-tabbar{width:min(620px,calc(100% - 16px));height:320px;bottom:-88px}
 .bottom-tabbar .lgt{pointer-events:none}
 .bottom-tabbar .lgt .item{pointer-events:auto}
+/* Tame glass lens overflow in bottom bar */
+.bottom-tabbar .lgt .lens,.bottom-tabbar .lgt .rim{transform:scaleY(.7);transform-origin:center}
