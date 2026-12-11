@@ -80,10 +80,19 @@ function ScrollToTop() {
 }
 function Site() {
   const [menuOpen, setMenuOpen] = useState(false);
-  return <div className="site-shell"><ScrollToTop /><div className="sticky-group"><Ticker /><Header onMenu={() => setMenuOpen(!menuOpen)} menuOpen={menuOpen} /></div><Routes><Route path="/admin" element={<Admin />} /><Route path="/" element={<Home />} /><Route path="/membership" element={<MembershipPage />} /><Route path="/blood-donation" element={<FormPage type="bloodDonation" />} /><Route path="/overseas-registration" element={<FormPage type="overseasRegistration" />} /><Route path="/cabinet" element={<Cabinet />} /><Route path="/app-preview" element={<AppPreview />} /><Route path="/:type" element={<CollectionPage />} /></Routes><Footer /></div>;
+  return <div className="site-shell"><ScrollToTop /><div className="sticky-group"><Ticker /><Header onMenu={() => setMenuOpen(!menuOpen)} menuOpen={menuOpen} /></div><Routes><Route path="/admin" element={<Admin />} /><Route path="/" element={<Home />} /><Route path="/membership" element={<MembershipPage />} /><Route path="/blood-donation" element={<FormPage type="bloodDonation" />} /><Route path="/overseas-registration" element={<FormPage type="overseasRegistration" />} /><Route path="/cabinet" element={<Cabinet />} /><Route path="/app-preview" element={<AppPreview />} /><Route path="/:type" element={<CollectionPage />} /></Routes><Footer /><BottomTabBar /></div>;
 }
 function Header({ onMenu, menuOpen }: { onMenu: () => void; menuOpen: boolean }) { return <header className="topbar"><div className="container nav-wrap"><Link to="/" className="brand"><span className="brand-mark"><img src="/zj-seal-logo.png" alt="Zwanan Jawkhela logo" /></span><span><b>Zwanan Jawkhela</b><small>Youth welfare & community</small></span></Link><button className="menu-btn" onClick={onMenu} aria-label="Toggle menu">{menuOpen ? <X /> : <Menu />}</button><nav className={menuOpen ? 'nav-links open' : 'nav-links'}><NavLink to="/" end>Home</NavLink><NavLink to="/cabinet">Leadership</NavLink><NavLink to="/announcements">Updates</NavLink><NavLink to="/admin" className="admin-link">Admin</NavLink><NavLink to="/membership" className="nav-cta">Join the community <ArrowRight size={16} /></NavLink></nav></div></header>; }
 function Footer() { return <footer><div className="container footer-grid"><div><Link to="/" className="brand footer-brand"><span className="brand-mark"><img src="/zj-seal-logo.png" alt="Zwanan Jawkhela logo" /></span><span><b>Zwanan Jawkhela</b><small>Serving with unity</small></span></Link><p className="footer-note">A community platform for connection, welfare, and positive action.</p></div><div><p className="footer-heading">Explore</p><Link to="/membership">Membership</Link><Link to="/blood-donation">Blood donation</Link><Link to="/campaigns">Campaigns</Link><Link to="/app-preview">App preview</Link></div><div><p className="footer-heading">Stay connected</p><Link to="/overseas-registration">Overseas registration</Link><Link to="/elections">Elections & voting</Link><Link to="/announcements">Announcements</Link></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Zwanan Jawkhela Youth Welfare. All rights reserved.</span><a href="mailto:ads@jawkhela-youth.vercel.app">Advertise with us</a><span>Preparing websites by <strong>SHAUKAT KHAN YOUSAF</strong><span>Pray request for his late father Yousaf Khan</span></span></div></footer>; }
+
+function BottomTabBar() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  if (pathname === '/admin') return null;
+  const paths = ['/', '/announcements', '/membership'];
+  const active = Math.max(0, paths.indexOf(pathname));
+  return <nav className="bottom-tabbar" aria-label="Quick navigation"><div key={pathname}><LiquidGlassTabBar labels={['Home', 'Updates', 'Account']} defaultIndex={active} style={{ height: 150 }} onChange={(index) => navigate(paths[index])} /></div></nav>;
+}
 function AppPreview() {
   const navigate = useNavigate();
   const paths = ['/', '/announcements', '/membership'];
