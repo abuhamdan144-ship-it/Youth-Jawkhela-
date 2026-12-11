@@ -202,3 +202,8 @@ body{background:var(--cyber-bg);color:var(--cyber-text)}.site-shell{background:r
 .bottom-tabbar .lgt{background:transparent;min-height:0;overflow:visible;pointer-events:auto}
 .bottom-tabbar .lgt-bg{display:none}
 .site-shell{padding-bottom:165px}
+
+/* Bottom tab bar sizing: bigger pill, lens contained look */
+.bottom-tabbar{width:min(620px,calc(100% - 16px));height:320px;bottom:-88px}
+.bottom-tabbar .lgt{pointer-events:none}
+.bottom-tabbar .lgt .item{pointer-events:auto}

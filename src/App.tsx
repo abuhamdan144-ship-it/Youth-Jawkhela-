@@ -91,7 +91,7 @@ function BottomTabBar() {
   if (pathname === '/admin') return null;
   const paths = ['/', '/announcements', '/membership'];
   const active = Math.max(0, paths.indexOf(pathname));
-  return <nav className="bottom-tabbar" aria-label="Quick navigation"><div key={pathname}><LiquidGlassTabBar labels={['Home', 'Updates', 'Account']} defaultIndex={active} style={{ height: 150 }} onChange={(index) => navigate(paths[index])} /></div></nav>;
+  return <nav className="bottom-tabbar" aria-label="Quick navigation"><div key={pathname}><LiquidGlassTabBar labels={['Home', 'Updates', 'Account']} defaultIndex={active} style={{ height: 320 }} onChange={(index) => navigate(paths[index])} /></div></nav>;
 }
 function AppPreview() {
   const navigate = useNavigate();
