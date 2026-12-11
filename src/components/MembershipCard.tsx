@@ -56,7 +56,7 @@ export function MembershipCard({
       <div className="absolute top-0 left-0 w-full h-[95px] bg-emerald-900 flex items-center px-6 shadow-md">
         {/* Geometric shape for depth */}
         <div className="absolute top-0 right-0 w-[45%] h-full bg-emerald-950" style={{ clipPath: 'polygon(15% 0, 100% 0, 100% 100%, 0% 100%)' }}></div>
-        <img src="/zwanan-jawkhela-seal.jpeg" alt="Zwanan Jawkhela seal" className="w-16 h-16 object-contain relative z-10 drop-shadow-lg rounded-full" crossOrigin="anonymous" />
+        <img src="/zj-seal-logo.png" alt="Zwanan Jawkhela logo" className="w-[78px] h-[78px] object-cover relative z-10 rounded-full ring-2 ring-amber-400 shadow-lg shrink-0" crossOrigin="anonymous" />
         <div className="ml-5 relative z-10 flex flex-col justify-center text-white pt-1">
           <h2 className="text-[22px] font-bold mb-1" style={{ fontFamily: 'system-ui, sans-serif' }} dir="rtl">زوانان جوخیله تنظیم</h2>
           <h1 className="text-[12px] font-black uppercase opacity-95">Zwanan Jawkhela Youth Welfare</h1>
@@ -150,8 +150,10 @@ export function MembershipCard({
   const CardBack = () => (
     <div id={isPdfMode ? "card-pdf-back" : undefined} className="relative w-[600px] h-[380px] bg-white rounded-2xl overflow-hidden shadow-2xl border border-gray-200 font-sans flex flex-col text-gray-900 bg-gradient-to-br from-white to-gray-50 shrink-0">
       {/* Header Strip */}
-      <div className="w-full h-[60px] bg-emerald-900 flex items-center justify-center border-b-[4px] border-amber-400">
+      <div className="w-full h-[60px] bg-emerald-900 flex items-center justify-center gap-4 border-b-[4px] border-amber-400 relative">
+        <img src="/zj-seal-logo.png" alt="Zwanan Jawkhela logo" className="absolute left-5 w-[46px] h-[46px] object-cover rounded-full ring-2 ring-amber-400" crossOrigin="anonymous" />
         <h2 className="text-[18px] font-black text-white uppercase drop-shadow-md" style={{ letterSpacing: '4px' }}>Member Benefits</h2>
+        <img src="/zj-logo-emerald.png" alt="" aria-hidden="true" className="absolute right-5 w-[46px] h-[46px] object-cover rounded-full ring-2 ring-amber-400" crossOrigin="anonymous" />
       </div>
 
       {/* Body Content */}
