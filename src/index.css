@@ -235,3 +235,7 @@ body{background:var(--cyber-bg);color:var(--cyber-text)}.site-shell{background:r
 .ts-side{display:none}
 .ts-building .ads-image-frame{width:100%;height:100%;aspect-ratio:auto;max-height:none;border:none;border-radius:18px;box-shadow:none}
 @media(max-width:700px){.ts-building{padding:10% 20% 16%}}
+/* Fit ad into curved screen trapezoid */
+.ts-building{padding:8.5% 19.5% 15%}
+.ts-building .ads-image-frame{clip-path:polygon(3% 7%,50% 0,97% 7%,100% 100%,0 100%);border-radius:0}
+@media(max-width:700px){.ts-building{padding:8% 17% 14%}}
