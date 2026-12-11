@@ -253,3 +253,9 @@ body{background:var(--cyber-bg);color:var(--cyber-text)}.site-shell{background:r
 /* Auto move left to right on curved wall */
 @keyframes ts-wall-slide{0%{transform:perspective(1100px) translateX(-5%) rotateY(8deg)}100%{transform:perspective(1100px) translateX(5%) rotateY(-8deg)}}
 .ts-building .ads-image-frame{animation:ts-wall-slide 6s ease-in-out infinite alternate}
+/* Ad locked inside curved wall; image auto-moves left-right inside */
+.ts-building{position:relative;padding:0;aspect-ratio:16/9;background-size:100% 100%}
+.ts-building .ads-image-frame{position:absolute;left:25%;top:12.5%;width:49.5%;height:68.5%;animation:none;clip-path:polygon(2% 6%,50% 0,98% 6%,100% 100%,0 100%)}
+@keyframes ts-img-move{0%{transform:translateX(-7%)}100%{transform:translateX(0)}}
+.ts-building .ads-img-main{width:115%;max-width:none;animation:ts-img-move 7s ease-in-out infinite alternate}
+@media(max-width:700px){.ts-building{padding:0}.ts-building .ads-image-frame{left:23%;width:54%}}
