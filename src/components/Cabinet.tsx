@@ -41,7 +41,7 @@ export function Cabinet() {
   }, []);
 
   if (loading) {
-    return <div className="min-h-[60vh] flex items-center justify-center">Loading cabinet data...</div>;
+    return <div className="min-h-[60vh] flex items-center justify-center">Loading cabinet data…</div>;
   }
 
   return (
@@ -50,8 +50,8 @@ export function Cabinet() {
         <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6 text-accent">
           <Users size={32} />
         </div>
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Executive Cabinet</h1>
-        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+        <h1 className="text-4xl font-bold text-white mb-4">Executive Cabinet</h1>
+        <p className="text-lg text-slate-300 max-w-2xl mx-auto">
           Meet the dedicated individuals serving the Zwanan Jawkhela community. Our democratically elected cabinet ensures transparent and effective operations.
         </p>
       </div>

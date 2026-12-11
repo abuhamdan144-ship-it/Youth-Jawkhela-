@@ -27,16 +27,16 @@ async function imageFileToDataUrl(file: File): Promise<string> {
       image.onload = () => resolve();
       image.onerror = () => reject(new Error('The selected image could not be read.'));
     });
-    const maxWidth = 1200;
-    const scale = Math.min(1, maxWidth / image.naturalWidth);
+    const maxWidth = 1600; const maxHeight = 900;
+    const scale = Math.min(1, maxWidth / image.naturalWidth, maxHeight / image.naturalHeight);
     const canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
     canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
     const context = canvas.getContext('2d');
     if (!context) throw new Error('Image processing is not supported in this browser.');
     context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-    if (dataUrl.length > 900000) throw new Error('Please choose a smaller image (under about 1 MB).');
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+    if (dataUrl.length > 450000) throw new Error('Please choose a smaller image (under about 1 MB).');
     return dataUrl;
   } finally {
     URL.revokeObjectURL(sourceUrl);
@@ -143,7 +143,7 @@ export function Admin() {
   const [newMeetingForm, setNewMeetingForm] = useState({ date: '', location: '', summary: '' });
   const [newNewsForm, setNewNewsForm] = useState({ title: '', category: 'Announcement', date: '', content: '' });
   const [newEventForm, setNewEventForm] = useState({ title: '', type: 'General', date: '', time: '', location: '', description: '' });
-  const [newAdForm, setNewAdForm] = useState({ title: '', businessName: '', cta: '', description: '', imageUrl: '', durationDays: '30' });
+  const [newAdForm, setNewAdForm] = useState({ title: '', businessName: '', cta: '', description: '', imageUrl: '', link: '', phone: '', durationDays: '30' });
   const [adImage, setAdImage] = useState<File | null>(null);
   const [candidateImage, setCandidateImage] = useState<File | null>(null);
   const [newCandidateForm, setNewCandidateForm] = useState({ fullName: '', position: 'President', votingStart: '', votingEnd: '', bio: '', phone: '', email: '', cnic: '', photoUrl: '' });
@@ -538,6 +538,8 @@ export function Admin() {
       await addDoc(collection(db, 'paidAds'), withoutUndefined({
         title: newAdForm.title.trim(),
         businessName: newAdForm.businessName.trim(),
+        ...(newAdForm.link.trim() ? { link: newAdForm.link.trim() } : {}),
+        ...(newAdForm.phone.trim() ? { phone: newAdForm.phone.trim() } : {}),
         cta: newAdForm.cta.trim(),
         description: newAdForm.description.trim(),
         ...(finalImageUrl ? { imageUrl: finalImageUrl } : {}),
@@ -545,7 +547,7 @@ export function Admin() {
         expiresAt: new Date(Date.now() + durationDays * 86400000),
         createdAt: serverTimestamp()
       }));
-      setNewAdForm({ title: '', businessName: '', cta: '', description: '', imageUrl: '', durationDays: '30' });
+      setNewAdForm({ title: '', businessName: '', cta: '', description: '', imageUrl: '', link: '', phone: '', durationDays: '30' });
       setAdImage(null);
       fetchAdsAndBlood();
       alert('Ad added!');
@@ -1458,11 +1460,19 @@ export function Admin() {
                     <textarea required value={newAdForm.description} onChange={e => setNewAdForm({...newAdForm, description: e.target.value})} className="w-full border border-gray-300 rounded-lg px-4 py-2"></textarea>
                   </div>
                   <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Ad link (website, optional)</label>
+                    <input value={newAdForm.link} onChange={e => setNewAdForm({...newAdForm, link: e.target.value})} placeholder="https://…" className="w-full border border-gray-300 rounded-lg px-4 py-2" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">WhatsApp / phone (optional)</label>
+                    <input value={newAdForm.phone} onChange={e => setNewAdForm({...newAdForm, phone: e.target.value})} placeholder="03xx-xxxxxxx" className="w-full border border-gray-300 rounded-lg px-4 py-2" />
+                  </div>
+                  <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Duration (days)</label>
                     <input required type="number" min="1" value={newAdForm.durationDays} onChange={e => setNewAdForm({...newAdForm, durationDays: e.target.value})} className="w-full border border-gray-300 rounded-lg px-4 py-2" />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Background Image</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Billboard image (wide banner 1600×600 best)</label>
                     <input 
                       type="file" 
                       accept="image/*"
