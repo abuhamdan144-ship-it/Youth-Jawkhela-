@@ -225,3 +225,8 @@ body{background:var(--cyber-bg);color:var(--cyber-text)}.site-shell{background:r
 .ts-building .ads-image-frame{flex:2.6}
 .ts-side{min-height:300px}
 @media(max-width:700px){.ts-building{min-height:380px;padding:44px 18px 60px}.ts-side{min-height:190px}}
+/* Times Square scene: show street, smaller side panels, stronger curve */
+.ts-building{background-position:center bottom;padding:56px 46px 110px}
+.ts-side{flex:.55;min-height:260px}
+.ts-building .ads-image-frame{border-radius:60px/110px}
+@media(max-width:700px){.ts-building{padding:40px 12px 84px}.ts-side{min-height:170px}}
