@@ -209,3 +209,14 @@ body{background:var(--cyber-bg);color:var(--cyber-text)}.site-shell{background:r
 .bottom-tabbar .lgt .item{pointer-events:auto}
 /* Tame glass lens overflow in bottom bar */
 .bottom-tabbar .lgt .lens,.bottom-tabbar .lgt .rim{transform:scaleY(.7);transform-origin:center}
+
+/* Times Square curved building billboard */
+.ts-building{position:relative;display:flex;align-items:stretch;perspective:1100px;padding:34px 26px 30px;border-radius:24px;background:radial-gradient(ellipse at 50% 0%,#1d3a5f 0%,#0a1428 55%,#050914 100%),repeating-linear-gradient(90deg,transparent 0 34px,rgba(250,204,21,.14) 34px 48px,transparent 48px 82px),repeating-linear-gradient(0deg,transparent 0 30px,rgba(147,197,253,.10) 30px 44px,transparent 44px 74px);box-shadow:inset 0 0 80px rgba(69,242,255,.12),0 30px 60px rgba(0,0,0,.45);overflow:hidden}
+.ts-building .ads-image-frame{flex:2.4;z-index:2;border:3px solid #f5c66f;border-radius:26px/60px;box-shadow:0 0 50px rgba(69,242,255,.35)}
+.ts-side{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;border:2px solid rgba(245,198,111,.55);color:#f5c66f;padding:14px 8px;z-index:1}
+.ts-side b{font-size:clamp(20px,3.4vw,38px);line-height:1.05;font-weight:900;letter-spacing:.02em;text-shadow:0 0 18px rgba(245,198,111,.65)}
+.ts-side small{color:#e2e8f0;font-size:12px}
+.ts-left{background:linear-gradient(160deg,#0b6e61,#073d2b);border-radius:18px 6px 6px 18px;transform:rotateY(34deg);transform-origin:right center;margin-right:-8px}
+.ts-right{background:linear-gradient(200deg,#7c3aed,#241451);border-radius:6px 18px 18px 6px;transform:rotateY(-34deg);transform-origin:left center;margin-left:-8px}
+.ts-ticker{margin-top:14px;background:#b91c1c;color:#fff;font-weight:800;letter-spacing:.08em;font-size:13px;padding:10px 14px;border-radius:8px;overflow:hidden;white-space:nowrap;text-align:center;box-shadow:0 0 24px rgba(185,28,28,.55)}
+@media(max-width:700px){.ts-building{padding:20px 10px}.ts-side small{display:none}.ts-side b{font-size:17px}}
