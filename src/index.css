@@ -259,3 +259,9 @@ body{background:var(--cyber-bg);color:var(--cyber-text)}.site-shell{background:r
 @keyframes ts-img-move{0%{transform:translateX(-7%)}100%{transform:translateX(0)}}
 .ts-building .ads-img-main{width:115%;max-width:none;animation:ts-img-move 7s ease-in-out infinite alternate}
 @media(max-width:700px){.ts-building{padding:0}.ts-building .ads-image-frame{left:23%;width:54%}}
+/* Final wall fit: cover teal arc, gentler pan */
+.ts-building .ads-image-frame{top:11.6%;height:69.8%}
+@keyframes ts-img-move{0%{transform:translateX(-4%)}100%{transform:translateX(0)}}
+.ts-building .ads-img-main{width:108%}
+.ts-ticker span{display:inline-block;animation:ts-ticker-move 18s linear infinite}
+@keyframes ts-ticker-move{0%{transform:translateX(3%)}100%{transform:translateX(-3%)}}
