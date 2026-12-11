@@ -230,3 +230,8 @@ body{background:var(--cyber-bg);color:var(--cyber-text)}.site-shell{background:r
 .ts-side{flex:.55;min-height:260px}
 .ts-building .ads-image-frame{border-radius:60px/110px}
 @media(max-width:700px){.ts-building{padding:40px 12px 84px}.ts-side{min-height:170px}}
+/* Photoreal Times Square scene, ad on curved screen */
+.ts-building{display:block;background:url('/times-square-real.jpg') center/cover no-repeat;min-height:0;aspect-ratio:16/9;padding:11% 23% 17%}
+.ts-side{display:none}
+.ts-building .ads-image-frame{width:100%;height:100%;aspect-ratio:auto;max-height:none;border:none;border-radius:18px;box-shadow:none}
+@media(max-width:700px){.ts-building{padding:10% 20% 16%}}
