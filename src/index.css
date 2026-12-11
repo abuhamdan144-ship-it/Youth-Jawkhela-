@@ -246,3 +246,10 @@ body{background:var(--cyber-bg);color:var(--cyber-text)}.site-shell{background:r
 /* Ad fills whole curved screen, no empty band */
 .ts-building .ads-img-main{object-fit:cover}
 .ts-building .ads-img-bg{display:none}
+/* Ad sits inside curved wall exactly, gentle slide */
+.ts-building{padding:7% 25% 10.7%}
+@keyframes ts-wall-slide{0%{transform:perspective(1100px) translateX(-.8%) rotateY(3deg)}50%{transform:perspective(1100px) translateX(0) rotateY(0deg)}100%{transform:perspective(1100px) translateX(.8%) rotateY(-3deg)}}
+@media(max-width:700px){.ts-building{padding:7% 23% 10.7%}}
+/* Auto move left to right on curved wall */
+@keyframes ts-wall-slide{0%{transform:perspective(1100px) translateX(-5%) rotateY(8deg)}100%{transform:perspective(1100px) translateX(5%) rotateY(-8deg)}}
+.ts-building .ads-image-frame{animation:ts-wall-slide 6s ease-in-out infinite alternate}
