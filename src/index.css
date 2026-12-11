@@ -239,3 +239,7 @@ body{background:var(--cyber-bg);color:var(--cyber-text)}.site-shell{background:r
 .ts-building{padding:8.5% 19.5% 15%}
 .ts-building .ads-image-frame{clip-path:polygon(3% 7%,50% 0,97% 7%,100% 100%,0 100%);border-radius:0}
 @media(max-width:700px){.ts-building{padding:8% 17% 14%}}
+/* Slide ad across curved wall left-right */
+@keyframes ts-wall-slide{0%{transform:perspective(900px) translateX(-2.2%) rotateY(7deg)}50%{transform:perspective(900px) translateX(0) rotateY(0deg)}100%{transform:perspective(900px) translateX(2.2%) rotateY(-7deg)}}
+.ts-building .ads-image-frame{animation:ts-wall-slide 9s ease-in-out infinite alternate;transform-origin:center}
+.ts-building .ads-image-frame:hover{animation-play-state:paused}
